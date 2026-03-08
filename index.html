@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ozih Uddin Al Fuzayel | SQA & Media Buyer Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="shortcut icon" href="img/fuzayel.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        .app-bg { background: radial-gradient(circle at top right, #1e293b, #050816); }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-ring {
+            position: relative;
+            padding: 8px;
+            background: linear-gradient(45deg, #3b82f6, #a855f7);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        .tab-active {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        /* Bottom Nav for Mobile */
+        .bottom-nav {
+            box-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050816; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+    </style>
+</head>
+<body class="app-bg text-slate-200 selection:bg-blue-500/30 overflow-x-hidden">
+
+    <!-- 1. Desktop Side Navigation (App Rail) -->
+    <nav class="hidden lg:flex fixed left-0 top-0 h-full w-24 flex-col items-center py-10 bg-[#050816] border-r border-white/5 z-50">
+        <div class="mb-12 text-blue-500 text-2xl font-black">OF</div>
+        <div class="flex flex-col gap-10">
+            <a href="#home" class="text-slate-500 hover:text-blue-400 transition-all"><i class="fas fa-home text-xl"></i></a>
+            <a href="#profile" class="text-slate-500 hover:text-blue-400 transition-all"><i class="fas fa-user text-xl"></i></a>
+            <a href="#dashboard" class="text-slate-500 hover:text-blue-400 transition-all"><i class="fas fa-th-large text-xl"></i></a>
+            <a href="#media" class="text-slate-500 hover:text-blue-400 transition-all"><i class="fas fa-chart-line text-xl"></i></a>
+            <a href="#contact" class="text-slate-500 hover:text-blue-400 transition-all"><i class="fas fa-paper-plane text-xl"></i></a>
+        </div>
+        <div class="mt-auto">
+            <div class="w-10 h-10 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400 border border-blue-500/20">
+                <i class="fas fa-cog"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Mobile Bottom Navigation (App Style) -->
+    <nav class="lg:hidden fixed bottom-0 w-full bg-[#050816]/90 backdrop-blur-xl border-t border-white/10 z-[60] bottom-nav">
+        <div class="flex justify-around items-center h-20 px-6">
+            <a href="#home" class="flex flex-col items-center gap-1 text-blue-400"><i class="fas fa-home text-lg"></i><span class="text-[10px] uppercase font-bold">Home</span></a>
+            <a href="#profile" class="flex flex-col items-center gap-1 text-slate-500"><i class="fas fa-user text-lg"></i><span class="text-[10px] uppercase font-bold">Bio</span></a>
+            <a href="#dashboard" class="flex flex-col items-center gap-1 text-slate-500"><i class="fas fa-terminal text-lg"></i><span class="text-[10px] uppercase font-bold">Apps</span></a>
+            <a href="#contact" class="flex flex-col items-center gap-1 text-slate-500"><i class="fas fa-comment text-lg"></i><span class="text-[10px] uppercase font-bold">Chat</span></a>
+        </div>
+    </nav>
+
+    <main class="lg:ml-24 pb-24 lg:pb-0">
+        
+        <!-- Top App Bar -->
+        <header class="h-16 flex items-center justify-between px-6 md:px-12 border-b border-white/5 sticky top-0 bg-[#050816]/80 backdrop-blur-md z-40">
+            <div class="flex items-center gap-4">
+                <div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_10px_#22c55e]"></div>
+                <span class="text-xs font-bold tracking-widest text-slate-500 uppercase">System Online: Ozih Uddin Al Fuzayel</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/fuzayelqa" target="_blank" class="text-slate-400 hover:text-white transition-all"><i class="fab fa-github"></i></a>
+                <a href="#contact" class="hidden md:block bg-blue-600 px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-700 transition-all">Launch Inquiry</a>
+            </div>
+        </header>
+
+        <!-- 3. Hero / Intro -->
+        <section id="home" class="py-20 px-6 md:px-12 overflow-hidden">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-block px-4 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-black tracking-widest uppercase mb-6">
+                        Professional OS v2.1
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black mb-8 leading-none">
+                        Ozih Uddin <br>
+                        <span class="gradient-text">Al Fuzayel</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg md:text-xl max-w-2xl leading-relaxed mb-10">
+                        Quality Assurance Engineer specializing in <span class="text-blue-400">Automation</span> & <span class="text-purple-400">Media Growth</span>. Managing high-budget arbitrage campaigns while maintaining bug-free delivery.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#contact" class="px-8 py-4 bg-blue-600 rounded-xl font-bold hover:bg-blue-700 transition-all">Initiate Contact</a>
+                        <a href="#dashboard" class="px-8 py-4 border border-white/10 rounded-xl font-bold hover:bg-white/5 transition-all">View Dashboard</a>
+                    </div>
+                </div>
+                
+                <!-- NEW Hero Feature: Code Snippet -->
+                <div class="hidden lg:block relative">
+                    <div class="absolute -inset-4 bg-blue-600/20 blur-[60px] rounded-full"></div>
+                    <div class="relative glass-card p-8 rounded-2xl border-white/10 shadow-2xl">
+                        <div class="flex items-center gap-2 mb-6 border-b border-white/10 pb-4">
+                            <span class="w-3 h-3 rounded-full bg-red-500/50"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/50"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/50"></span>
+                            <span class="ml-auto text-[10px] text-slate-500 font-mono">fuzayel_tests.py</span>
+                        </div>
+                        <pre class="text-xs text-blue-300 font-mono leading-relaxed"><code><span class="text-purple-400">import</span> pytest
+<span class="text-purple-400">from</span> selenium <span class="text-purple-400">import</span> webdriver
+
+<span class="text-slate-500"># Author: Ozih Uddin Al Fuzayel</span>
+<span class="text-blue-400">@pytest.fixture</span>
+<span class="text-purple-400">def</span> <span class="text-yellow-400">driver</span>():
+    options = Options()
+    options.headless = <span class="text-orange-400">True</span>
+    <span class="text-purple-400">return</span> webdriver.Chrome(options=options)
+
+<span class="text-purple-400">def</span> <span class="text-yellow-400">test_system_integrity</span>(driver):
+    driver.get(<span class="text-green-400">"https://ozihfuzayel.pro"</span>)
+    <span class="text-purple-400">assert</span> <span class="text-green-400">"Quality"</span> <span class="text-purple-400">in</span> driver.title
+    <span class="text-blue-400">print</span>(<span class="text-green-400">"✓ Environment Stable"</span>)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. The Profile Section (The New Image Section) -->
+        <section id="profile" class="py-12 px-6 md:px-12">
+            <div class="max-w-6xl mx-auto">
+                <div class="glass-card rounded-[2.5rem] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-hidden relative">
+                    <!-- Background Decoration -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px]"></div>
+                    
+                    <div class="lg:w-1/3 flex justify-center">
+                        <div class="profile-ring w-64 h-64 md:w-80 md:h-80 flex items-center justify-center relative">
+                            <!-- IMAGE PLACEHOLDER: Replace src with your image URL -->
+                            <div class="w-[calc(100%-10px)] h-[calc(100%-10px)] rounded-[inherit] overflow-hidden bg-slate-900 border-4 border-[#050816] flex items-center justify-center">
+                                <i class="fas fa-user-tie text-7xl text-slate-700"></i>
+                                <img src="img/fuzayel1.jpg" alt="Ozih Uddin Al Fuzayel" class="w-full h-full object-cover me-5 pe-5">
+                            </div>
+                            <!-- Status Badge -->
+                            <div class="absolute bottom-4 right-4 bg-[#050816] border border-white/10 px-4 py-2 rounded-2xl flex items-center gap-2 shadow-2xl">
+                                <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                                <span class="text-[10px] font-bold uppercase">Active Now</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-2/3">
+                        <h2 class="text-3xl font-black mb-6">Identity Profile</h2>
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Full Name</p>
+                                    <p class="text-xl font-bold">Ozih Uddin Al Fuzayel</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Primary Location</p>
+                                    <p class="text-xl font-bold">Sylhet, Bangladesh</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Current Focus</p>
+                                    <p class="text-xl font-bold text-blue-400">SQA & Search Arbitrage</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Education</p>
+                                    <p class="text-xl font-bold">Economics, MC College</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="mailto:info.ozih@gmail.com" class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-all border border-white/10">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+8801783356008" class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-all border border-white/10">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                            <a href="https://bd.linkedin.com/in/ozih-uddin-al-fuzayel-02bb40217" target="_blank" class="p-4 bg-blue-600 rounded-2xl hover:bg-blue-700 transition-all flex items-center gap-3 px-8 font-bold text-sm">
+                                <i class="fab fa-linkedin"></i> View LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive SQA Dashboard (Tabs) -->
+        <section id="dashboard" class="py-24 px-6 md:px-12 bg-[#030610]/50 border-y border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                    <div>
+                        <h2 class="text-4xl font-black mb-2">Technical Core</h2>
+                        <p class="text-slate-500">The automation toolset used by Ozih Uddin Al Fuzayel.</p>
+                    </div>
+                    <div class="flex bg-slate-900 p-1 rounded-xl border border-white/5 overflow-hidden">
+                        <button onclick="switchTab('automation')" class="tab-btn px-6 py-2 rounded-lg text-xs font-bold tab-active transition-all" id="tab-auto">Automation</button>
+                        <button onclick="switchTab('api')" class="tab-btn px-6 py-2 rounded-lg text-xs font-bold text-slate-500 transition-all" id="tab-api">API Testing</button>
+                        <button onclick="switchTab('perf')" class="tab-btn px-6 py-2 rounded-lg text-xs font-bold text-slate-500 transition-all" id="tab-perf">Performance</button>
+                    </div>
+                </div>
+
+                <div id="tab-content" class="min-h-[300px]">
+                    <!-- Automation View -->
+                    <div id="view-automation" class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div class="glass-card p-10 rounded-3xl">
+                            <h3 class="text-2xl font-bold mb-4">Selenium WebDriver</h3>
+                            <p class="text-slate-400 mb-6">Expertise in Python-based automation, implementing Page Object Models (POM) for regression and smoke suites.</p>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                    <i class="fab fa-python text-xl"></i>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                    <i class="fas fa-code-branch text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 rounded-3xl p-6 border border-white/10 font-mono text-[11px]">
+                            <p class="text-slate-500 mb-4"># Automated Execution Report - Ozih Uddin Al Fuzayel</p>
+                            <p class="text-green-400">PASSED: test_login_flow</p>
+                            <p class="text-green-400">PASSED: test_checkout_validation</p>
+                            <p class="text-yellow-400">SKIPPED: test_experimental_feature</p>
+                            <p class="mt-4 text-blue-400">Total duration: 1.42s</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Media Buying Insights -->
+        <section id="media" class="py-24 px-6 md:px-12">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-3 gap-10">
+                    <div class="lg:col-span-2">
+                        <h2 class="text-4xl font-black mb-6">Media Strategy</h2>
+                        <div class="glass-card p-10 rounded-[2.5rem] relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-10">
+                                <div class="px-4 py-2 bg-blue-600/10 border border-blue-500/20 rounded-xl text-blue-400 font-bold text-xs">
+                                    Current: Media Buyer @ Anolipi Digital
+                                </div>
+                                <i class="fas fa-chart-line text-blue-500/50 text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-white leading-snug">Managing Scalable Search Arbitrage & Native Advertising Campaigns.</h3>
+                            <p class="text-slate-400 mb-10 leading-relaxed">
+                                Leveraging data-driven insights to optimize ROI. My technical testing background allows for precise conversion tracking and funnel validation that standard media buyers often overlook.
+                            </p>
+                            <div class="flex gap-8">
+                                <div><span class="block text-2xl font-black">99.9%</span><span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Accuracy</span></div>
+                                <div><span class="block text-2xl font-black">24/7</span><span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Optimization</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="glass-card p-8 rounded-3xl">
+                            <h4 class="font-bold mb-2">Search Arbitrage</h4>
+                            <p class="text-xs text-slate-500">High-efficiency traffic routing across Google & Bing networks.</p>
+                        </div>
+                        <div class="glass-card p-8 rounded-3xl">
+                            <h4 class="font-bold mb-2">Native Ads</h4>
+                            <p class="text-xs text-slate-500">Scaling content-driven ads on Taboola and Outbrain.</p>
+                        </div>
+                        <div class="glass-card p-8 rounded-3xl">
+                            <h4 class="font-bold mb-2">Funnel Analysis</h4>
+                            <p class="text-xs text-slate-500">Testing landing pages for maximum conversion retention.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Journey & Services -->
+        <section class="py-24 bg-[#030610] px-6 md:px-12 border-t border-white/5">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-3xl font-black mb-12">Service Menu</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-5">
+                            <div class="w-10 h-10 rounded-full bg-blue-600/10 flex items-center justify-center shrink-0 text-blue-400"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <h5 class="font-bold">Automated Regression Suites</h5>
+                                <p class="text-sm text-slate-500">Custom Selenium/Pytest frameworks built to scale.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5">
+                            <div class="w-10 h-10 rounded-full bg-purple-600/10 flex items-center justify-center shrink-0 text-purple-400"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <h5 class="font-bold">API Integration Testing</h5>
+                                <p class="text-sm text-slate-500">Ensuring seamless communication between your services.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5">
+                            <div class="w-10 h-10 rounded-full bg-green-600/10 flex items-center justify-center shrink-0 text-green-400"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <h5 class="font-bold">Media Buying Management</h5>
+                                <p class="text-sm text-slate-500">Campaign scaling and search arbitrage optimization.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-black mb-12">Experience Log</h2>
+                    <div class="border-l border-white/10 pl-8 space-y-12">
+                        <div class="relative">
+                            <div class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-[#030610]"></div>
+                            <h5 class="font-bold text-lg">Media Buyer</h5>
+                            <p class="text-blue-400 text-xs font-black uppercase mb-2">Anolipi Digital | Present</p>
+                            <p class="text-sm text-slate-500">Leading the search arbitrage department for international markets.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-slate-700 border-4 border-[#030610]"></div>
+                            <h5 class="font-bold text-lg">SQA Internship</h5>
+                            <p class="text-slate-400 text-xs font-black uppercase mb-2">Ntech Academy | 2024</p>
+                            <p class="text-sm text-slate-500">Mastering software testing lifecycle and automation basics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Skill Cloud -->
+        <section class="py-24 px-6 md:px-12">
+            <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-3">
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">Pytest</span>
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">Postman</span>
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">JMeter</span>
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">Azure DevOps</span>
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">Jira</span>
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">MySQL</span>
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">Python</span>
+                <span class="px-5 py-2 rounded-full border border-white/5 bg-white/[0.02] text-xs font-bold hover:border-blue-500/50 transition-all cursor-default">Search Arbitrage</span>
+            </div>
+        </section>
+
+        <!-- 9. Contact Section (In-App Messenger Feel) -->
+        <section id="contact" class="py-24 px-6 md:px-12 bg-[#050816]">
+            <div class="max-w-6xl mx-auto">
+                <div class="glass-card p-1 rounded-[3rem] overflow-hidden">
+                    <div class="grid lg:grid-cols-5 h-full min-h-[500px]">
+                        <!-- Messenger Left Sidebar -->
+                        <div class="lg:col-span-2 bg-slate-900/50 p-10 flex flex-col justify-between border-r border-white/5">
+                            <div>
+                                <h2 class="text-4xl font-black mb-6">Launch Inquiry</h2>
+                                <p class="text-slate-500 text-sm mb-12">Connect directly with Ozih Uddin Al Fuzayel for SQA testing or Media buying services.</p>
+                                
+                                <div class="space-y-8">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-blue-600/10 flex items-center justify-center text-blue-400"><i class="fas fa-envelope"></i></div>
+                                        <span class="text-sm font-bold">info.ozih@gmail.com</span>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-green-600/10 flex items-center justify-center text-green-400"><i class="fas fa-phone"></i></div>
+                                        <span class="text-sm font-bold">+8801783356008</span>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-purple-600/10 flex items-center justify-center text-purple-400"><i class="fas fa-map-marker-alt"></i></div>
+                                        <span class="text-sm font-bold">Sylhet, BD</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-6 text-xl mt-10">
+                                <a href="https://github.com/fuzayelqa" class="hover:text-blue-400"><i class="fab fa-github"></i></a>
+                                <a href="https://bd.linkedin.com/in/ozih-uddin-al-fuzayel-02bb40217" class="hover:text-blue-400"><i class="fab fa-linkedin"></i></a>
+                                <a href="https://facebook.com/ozihuddinalfuzayel" class="hover:text-blue-400"><i class="fab fa-facebook"></i></a>
+                            </div>
+                        </div>
+                        
+                        <!-- Messenger Content -->
+                        <div class="lg:col-span-3 p-10 md:p-16">
+                            <form class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="text-[10px] uppercase font-bold text-slate-500 mb-2 block">Your Identification</label>
+                                        <input type="text" placeholder="Name" class="w-full bg-slate-800 border border-white/5 p-4 rounded-xl outline-none focus:border-blue-600">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] uppercase font-bold text-slate-500 mb-2 block">Communication Channel</label>
+                                        <input type="email" placeholder="Email" class="w-full bg-slate-800 border border-white/5 p-4 rounded-xl outline-none focus:border-blue-600">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] uppercase font-bold text-slate-500 mb-2 block">Project Details</label>
+                                    <textarea rows="5" placeholder="How can Ozih Uddin Al Fuzayel help you scale?" class="w-full bg-slate-800 border border-white/5 p-4 rounded-xl outline-none focus:border-blue-600 resize-none"></textarea>
+                                </div>
+                                <button type="button" class="w-full py-5 bg-blue-600 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-xl shadow-blue-600/20">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Footer -->
+        <footer class="py-12 border-t border-white/5 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-xs text-slate-600 uppercase tracking-widest font-black">
+                Ozih Uddin Al Fuzayel | © 2024 Environment Stable
+            </div>
+            <div class="flex gap-8 text-[10px] uppercase font-bold text-slate-600 tracking-tighter">
+                <a href="#home" class="hover:text-blue-400">Home</a>
+                <a href="#profile" class="hover:text-blue-400">Profile</a>
+                <a href="#dashboard" class="hover:text-blue-400">System</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tab) {
+            const content = document.getElementById('tab-content');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            // Update UI
+            btns.forEach(b => b.classList.remove('tab-active', 'text-blue-400'));
+            btns.forEach(b => b.classList.add('text-slate-500'));
+            
+            if(tab === 'automation') {
+                document.getElementById('tab-auto').classList.add('tab-active', 'text-blue-400');
+                content.innerHTML = `
+                    <div class="grid lg:grid-cols-2 gap-10 items-center animate-fadeIn">
+                        <div class="glass-card p-10 rounded-3xl">
+                            <h3 class="text-2xl font-bold mb-4">Selenium WebDriver</h3>
+                            <p class="text-slate-400 mb-6">Expertise in Python-based automation, implementing Page Object Models (POM) for regression and smoke suites.</p>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                    <i class="fab fa-python text-xl"></i>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                    <i class="fas fa-code-branch text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 rounded-3xl p-6 border border-white/10 font-mono text-[11px]">
+                            <p class="text-slate-500 mb-4"># Automated Execution Report - Ozih Uddin Al Fuzayel</p>
+                            <p class="text-green-400">PASSED: test_login_flow</p>
+                            <p class="text-green-400">PASSED: test_checkout_validation</p>
+                            <p class="text-yellow-400">SKIPPED: test_experimental_feature</p>
+                            <p class="mt-4 text-blue-400">Total duration: 1.42s</p>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'api') {
+                document.getElementById('tab-api').classList.add('tab-active', 'text-blue-400');
+                content.innerHTML = `
+                    <div class="grid lg:grid-cols-2 gap-10 items-center animate-fadeIn">
+                        <div class="glass-card p-10 rounded-3xl">
+                            <h3 class="text-2xl font-bold mb-4">Postman & Newman</h3>
+                            <p class="text-slate-400 mb-6">Mastery of API validation, automated collection runs with Newman, and seamless JSON payload testing.</p>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400">
+                                    <i class="fas fa-paper-plane text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-8 rounded-3xl text-sm font-mono text-slate-300">
+                            GET /api/v1/user/fuzayel <br>
+                            Status: 200 OK <br>
+                            { <br>
+                                "id": "fuzayelqa", <br>
+                                "verified": true, <br>
+                                "role": "SQA_Automation" <br>
+                            }
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'perf') {
+                document.getElementById('tab-perf').classList.add('tab-active', 'text-blue-400');
+                content.innerHTML = `
+                    <div class="grid lg:grid-cols-2 gap-10 items-center animate-fadeIn">
+                        <div class="glass-card p-10 rounded-3xl">
+                            <h3 class="text-2xl font-bold mb-4">Performance Architecture</h3>
+                            <p class="text-slate-400 mb-6">Using Apache JMeter to simulate extreme traffic loads and BlazeMeter for cloud-based stress analysis.</p>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400">
+                                    <i class="fas fa-tachometer-alt text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-32 bg-slate-900 rounded-2xl flex items-end gap-2 p-6 overflow-hidden">
+                            <div class="w-full bg-blue-600/40 h-[20%] rounded-t"></div>
+                            <div class="w-full bg-blue-600/40 h-[40%] rounded-t"></div>
+                            <div class="w-full bg-blue-600/40 h-[90%] rounded-t"></div>
+                            <div class="w-full bg-blue-600/40 h-[60%] rounded-t"></div>
+                            <div class="w-full bg-blue-600/40 h-[30%] rounded-t"></div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
